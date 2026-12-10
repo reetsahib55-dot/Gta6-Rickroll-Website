@@ -10,7 +10,7 @@ A lightweight, zero-dependency HTML/CSS/JS prank webpage disguised as a GTA VI P
 
 ## Live Demo
 
-- **Netlify:** [[https://netlify.app](https://netlify.app)](https://gta6realnotfake.netlify.app/)
+- **Netlify:** (https://gta6realnotfake.netlify.app/
 
 ---
 
