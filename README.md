@@ -10,8 +10,7 @@ A lightweight, zero-dependency HTML/CSS/JS prank webpage disguised as a GTA VI P
 
 ## Live Demo
 
-- **Netlify:** [https://netlify.app](https://netlify.app)
-- **GitHub Pages:** `https://github.io`
+- **Netlify:** [[https://netlify.app](https://netlify.app)](https://gta6realnotfake.netlify.app/)
 
 ---
 
@@ -80,6 +79,4 @@ This project is a harmless fan-made parody created strictly for entertainment an
 ## License
 
 This project is open source and available under the [MIT License](LICENSE).
-
-try out : https://gta6realnotfake.netlify.app/
 
