@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Theft Auto VI — PC Cloud &amp; Benchmark</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    
+    body {
+      background: #0a0612 url('bg.jpg') center center / cover no-repeat fixed;
+      color: #fff;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10,6,18,0.12) 0%, rgba(10,6,18,0.72) 100%);
+      pointer-events: none;
+    }
+
+    /* Center Action Box */
+    .center-prompt {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 110px;
+      z-index: 10;
+      text-align: center;
+    }
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      cursor: pointer;
+      padding: 15px 30px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border: none;
+      border-radius: 4px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-play {
+      background: linear-gradient(90deg, #ff5e9c, #ff9966);
+      color: #120b1e;
+    }
+    .btn-leak {
+      background: rgba(15, 12, 25, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Bottom-Left Fake Shader Loading HUD */
+    .hud-loader {
+      position: fixed;
+      bottom: 24px;
+      left: 34px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,0.25);
+      border-top-color: #ff7eb3;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hud-sub {
+      font-size: 0.88rem;
+      color: #d6cde0;
+      font-family: Consolas, monospace;
+    }
+
+    /* Bottom-Center Status Pill */
+    .ready-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 6px 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* Fullscreen Local Rickroll Video */
+    #prank-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+    }
+    #prank-screen video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="vignette"></div>
+
+  <!-- Center Launch Buttons -->
+  <div id="landing" class="center-prompt">
+    <div class="btn-group">
+      <button class="btn-play" onclick="triggerPrank()">▶ Launch Cloud Session</button>
+      <button class="btn-leak" onclick="triggerPrank()">Download PC Build (208.4 GB)</button>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Fake Shader Compiler -->
+  <div class="hud-loader">
+    <div class="hud-top">
+      <div class="spinner" id="spinner"></div>
+      <span id="load-text">LOADING (0%)</span>
+    </div>
+    <div class="hud-sub" id="shader-text">Compiling world shaders (.fxc)...</div>
+  </div>
+
+  <!-- Bottom-Center Ready Status -->
+  <div class="ready-pill" id="ready-status">INITIALIZING ENGINE...</div>
+
+  <!-- Local Video Player Overlay -->
+  <div id="prank-screen">
+    <video id="rickroll-video" src="rickroll.mp4" playsinline loop></video>
+  </div>
+
+  <script>
+    let progress = 0;
+    let isReady = false;
+    const loadText = document.getElementById('load-text');
+    const shaderText = document.getElementById('shader-text');
+    const readyStatus = document.getElementById('ready-status');
+    const spinner = document.getElementById('spinner');
+
+    const shaders = [
+      "Compiling world shaders (.fxc)...",
+      "Streaming Leonida textures (4K)...",
+      "Initializing RAGE Physics v9.2...",
+      "Compiled world shaders (.fxc)"
+    ];
+
+    const loaderInterval = setInterval(() => {
+      if (progress < 100) {
+        progress += Math.floor(Math.random() * 14) + 5;
+        if (progress > 100) progress = 100;
+        loadText.textContent = `LOADING (${progress}%)`;
+        shaderText.textContent = shaders[Math.min(Math.floor(progress / 30), shaders.length - 1)];
+      } else {
+        clearInterval(loaderInterval);
+        isReady = true;
+        spinner.style.display = 'none';
+        readyStatus.textContent = "PRESS ANY KEY OR CLICK TO START";
+        readyStatus.style.borderColor = "#ff7eb3";
+      }
+    }, 450);
+
+    function triggerPrank() {
+      const prank = document.getElementById('prank-screen');
+      const video = document.getElementById('rickroll-video');
+
+      prank.style.display = 'block';
+      video.volume = 1.0;
+      video.play();
+
+      if (prank.requestFullscreen) {
+        prank.requestFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('click', () => { if (isReady) triggerPrank(); });
+    document.addEventListener('keydown', () => { if (isReady) triggerPrank(); });
+  </script>
+
+</body>
+</html>
